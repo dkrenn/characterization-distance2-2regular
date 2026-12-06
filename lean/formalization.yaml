@@ -2,7 +2,7 @@
 version: "v0.4"
 
 project:
-  name: "A characterization of graphs with regular distance-2 graphs"
+  name: "Lean formalization of “A characterization of graphs with regular distance-2 graphs”"
   description: >-
     A complete Lean 4 / Mathlib formalization of E. Gaar and D. Krenn, "A characterization of
     graphs with regular distance-2 graphs" (Discrete Applied Mathematics 324 (2023), 181-218;
