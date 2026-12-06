@@ -21,9 +21,8 @@ tables of Section 3, are formalized. All proofs are checked by the
 `Quot.sound`. Exhaustive case analyses are done with `decide`, which is also checked by the
 kernel.
 
-<!-- TODO: after registration, add a sentence linking to the Palomar entry, e.g.
-     "The formalization is registered in the [Palomar registry](https://palomar-registry.org/)
-     as [...](<URL of the entry>)." -->
+The formalization is registered in the [Palomar registry](https://palomar-registry.org/)
+[PALOMAR-2026-12-06-000052](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-06-000052).
 
 ---
 
