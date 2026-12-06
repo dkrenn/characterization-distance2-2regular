@@ -21,10 +21,9 @@ tables of Section 3, are formalized. All proofs are checked by the
 `Quot.sound`. Exhaustive case analyses are done with `decide`, which is also checked by the
 kernel.
 
-The formalization is registered in the [Palomar registry](https://palomar-registry.org/) of
-Lean-verified results as
-[*A characterization of graphs with regular distance-2 graphs*](https://palomar-registry.org/TODO).
-<!-- TODO: replace https://palomar-registry.org/TODO by the URL of the Palomar entry. -->
+<!-- TODO: after registration, add a sentence linking to the Palomar entry, e.g.
+     "The formalization is registered in the [Palomar registry](https://palomar-registry.org/)
+     as [...](<URL of the entry>)." -->
 
 ---
 
@@ -43,8 +42,10 @@ Lean-verified results as
 Two vertices of a graph are *metamours* if their distance is 2. A graph is
 *k-metamour-regular* if every vertex has exactly k metamours, i.e. if its distance-2 graph
 (*metamour graph*) is k-regular. The paper gives a generic construction: the join of
-complements of k-regular graphs. Theorem 3.20 shows that every other graph has a metamour graph
-with at most two connected components. The paper then characterizes the connected
+complements of k-regular graphs. By Corollary 3.21, a connected graph whose metamour graph has
+at least three connected components is the join of the complements of these components; if the
+graph is k-metamour-regular, these components are k-regular, so the graph is obtained by the
+generic construction. The paper then characterizes the connected
 k-metamour-regular graphs for k ∈ {0, 1, 2}. In particular, a connected graph with n vertices is
 2-metamour-regular if and only if n ≥ 5 and it is a join of complements of cycles, a cycle
 C_n, or one of 17 exceptional graphs with n ≤ 8 (Theorem 3.13). The paper also counts the
@@ -91,7 +92,7 @@ checkers [NanoDa](https://github.com/ammkrn/nanoda_lib) and
 | Cor. 3.18 (with table) | `corollary318`, `corollary318_table` | `corollary_3_18`, `corollary_3_18_table` | `Corollary318` |
 | Tables `m'₌₁`, `m'≤₁`, `m'₌₂` (Euler transform) | `numAll_eq_euler`, `table_m'_eq_one`, `table_m'_le_one`, `table_m'_eq_two` | – | `EulerCount`, `EulerGraphs`, `EulerTables` |
 | Prop. 3.19, Cor. 3.21 | `prop319`, `prop319_regular`, `corollary321` | `proposition_3_19`, `corollary_3_21` | `Foundations` |
-| Thm. 3.20 (as in arXiv v7) | `theorem320`, `theorem320_exactlyOne`, `theorem320b_full`, `theorem320c_i` … `theorem320c_vi` | `theorem_3_20`, `theorem_3_20_b`, `theorem_3_20_c_i` … `_vi` | `Theorem320`, `Theorem320Full` |
+| Thm. 3.20 (as in arXiv v7) | `theorem320`, `theorem320b_full`, `theorem320c_i` … `theorem320c_vi` | `theorem_3_20`, `theorem_3_20_b`, `theorem_3_20_c_i` … `_vi` | `Theorem320`, `Theorem320Full` |
 | Counterexamples to the published Thm. 3.20(c), (c)(v) | `theorem320c_counterexample`, `theorem320cv_counterexample` | same names with `_3_20_` | `OneRegular`, `Theorem320Full` |
 | Lemma 6.1 | `adj_of_forall_not_isMetamour` | – | `Basic` |
 | Exceptional graphs (Fig. 3.3–3.5) | `H6a` … `H44c`, `IsExceptional` | defs | `Exceptional` |
@@ -206,9 +207,11 @@ There the lemmas are proved claim by claim as in the paper.)
 * **Theorem 3.20** is proved without the hypothesis “maximum metamour-degree `k`” wherever that
   hypothesis is not needed: only (c)(i), (ii) and (vi) use it. In the formalization, (i) and
   (vi) assume `metamourDegree v ≤ k` for all `v`, and (ii) assumes `k`-metamour-regularity.
-  Likewise, Corollary 3.21 needs no such hypothesis (it is dropped in v7). In addition,
-  `theorem320_exactlyOne` shows that the published cases (a), (b), (c) are exhaustive and
-  mutually exclusive.
+  Likewise, Corollary 3.21 needs no such hypothesis (it is dropped in v7). The corrected
+  trichotomy of Theorem 3.20 is `theorem320` (`theorem_3_20` in `Challenge.lean`). The
+  auxiliary lemma `theorem320_exactlyOne` only states that the case *conditions* of the
+  published version partition all connected graphs; the error concerns the conclusion of the
+  published case (c).
 * **Proposition 9.6** is proved by a different and shorter argument than the paper's. After
   labelling the vertices along the metamour cycle, it does a case analysis at a vertex of
   maximum degree, valid for all `n`, and an exhaustive kernel check for `n ≤ 8`.
