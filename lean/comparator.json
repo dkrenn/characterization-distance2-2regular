@@ -1,0 +1,34 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "MetamourGraphs.theorem_3_1",
+    "MetamourGraphs.theorem_3_5",
+    "MetamourGraphs.theorem_3_9",
+    "MetamourGraphs.theorem_3_13",
+    "MetamourGraphs.corollary_3_15",
+    "MetamourGraphs.proposition_3_19",
+    "MetamourGraphs.theorem_3_20",
+    "MetamourGraphs.theorem_3_20_b",
+    "MetamourGraphs.theorem_3_20_c_i",
+    "MetamourGraphs.theorem_3_20_c_ii",
+    "MetamourGraphs.theorem_3_20_c_iii",
+    "MetamourGraphs.theorem_3_20_c_iv",
+    "MetamourGraphs.theorem_3_20_c_v",
+    "MetamourGraphs.theorem_3_20_c_vi",
+    "MetamourGraphs.theorem_3_20_c_counterexample",
+    "MetamourGraphs.theorem_3_20_c_v_counterexample",
+    "MetamourGraphs.corollary_3_21",
+    "MetamourGraphs.corollary_3_3",
+    "MetamourGraphs.corollary_3_7",
+    "MetamourGraphs.corollary_3_11",
+    "MetamourGraphs.corollary_3_18",
+    "MetamourGraphs.corollary_3_18_table"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

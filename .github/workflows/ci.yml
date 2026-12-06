@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build and check
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    defaults:
+      run:
+        working-directory: lean
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check Lean source requirements
+        run: python3 scripts/check_sources.py
+
+      - name: Build with Lean
+        uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: lean
+          build: true
+
+      - name: Install bubblewrap for lake comparator
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq bubblewrap
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+
+      - name: Run lake comparator
+        run: ./scripts/verify-comparator.sh
