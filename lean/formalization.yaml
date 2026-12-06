@@ -2,7 +2,7 @@
 version: "v0.4"
 
 project:
-  name: "Lean formalization of: A characterization of graphs with regular distance-2 graphs"
+  name: "A characterization of graphs with regular distance-2 graphs"
   description: >-
     A complete Lean 4 / Mathlib formalization of E. Gaar and D. Krenn, "A characterization of
     graphs with regular distance-2 graphs" (Discrete Applied Mathematics 324 (2023), 181-218;
@@ -14,11 +14,8 @@ project:
     8 vertices), the structural Theorem 3.20 for graphs with maximum metamour-degree k, the
     generic construction (Proposition 3.19, Corollary 3.21), and the counting results for
     unlabeled graphs (Corollaries 3.3, 3.7, 3.8, 3.11, 3.18 and the tables obtained by the
-    Euler transform). Theorem 3.20(c) is false as stated in the paper (the octahedron K_{2,2,2}
-    is a counterexample) and statement (c)(v) fails for components on different sides
-    (counterexample H_{4,4}^a); both counterexamples are formalized, and a corrected Theorem 3.20
-    is proved, which suffices for all other results of the paper. All proofs are kernel-checked;
-    exhaustive case analyses use `decide` (no `native_decide`).
+    Euler transform). All proofs are kernel-checked; exhaustive case analyses use `decide`
+    (no `native_decide`).
   authors:
     - "Daniel Krenn"
   license: "Apache-2.0"
@@ -39,11 +36,9 @@ sources:
     location: "Discrete Applied Mathematics 324 (2023), 181-218; arXiv:2005.14121v6"
     relationship: "formalizes"
     note: >-
-      All results of the paper are formalized. Theorem 3.20(c) and statement (c)(v) are false as
-      stated; they are formalized in corrected form together with formal counterexamples (see
-      fidelity.divergences and README.md). Proposition 9.6 is proved by a different argument;
-      Lemmas 9.1-9.5 are additionally proved directly following the paper.
-    license: "unknown"
+      All results of the paper are formalized;
+      see https://github.com/dkrenn/characterization-distance2-2regular for details.
+    license: "CC BY 4.0"
     author_endorsement: "participated"
 
 related_formalizations: []
@@ -53,8 +48,8 @@ status:
     All definitions, propositions, theorems and corollaries of the paper (Sections 2-9),
     including the tables of Section 3, are formalized; see README.md for the correspondence.
     Theorem 3.20 is formalized in corrected form (trichotomy (a) / (b') Gᶜ = M / (c') Gᶜ ≠ M,
-    with (c)(v) only for components on the same side), Proposition 9.7 with the corrected
-    hypothesis (c'). Figures are not formalized; the exceptional graphs are given by edge lists.
+    with (c)(v) only for components on the same side). Figures are not formalized; the
+    exceptional graphs are given by edge lists.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: []
@@ -73,7 +68,7 @@ automation:
         spend_usd: "subscription-based"
         hardware: "API-only"
       prompting_notes: >-
-        Natural-language instructions in German, result by result ("formalize Theorem 3.13",
+        Natural-language instructions, result by result ("formalize Theorem 3.13",
         "prove Lemmas 9.1-9.5 directly following the paper", ...).
   spend_usd: "subscription-based"
   notes: >-
@@ -84,16 +79,19 @@ fidelity:
   divergences: >-
     (1) Theorem 3.20(c) is false as stated (octahedron K_{2,2,2}); the formalization proves the
     corrected trichotomy (a) M connected, (b') M disconnected and Gᶜ = M, (c') M disconnected,
-    Gᶜ ≠ M, and then M has exactly two components and (c)(i)-(vi) hold. (2) Theorem 3.20(c)(v)
-    holds only for components of G_M in the same component of M (counterexample H_{4,4}^a).
-    (3) Proposition 9.7 uses the corrected hypothesis (c'). (4) Theorem 3.9 is formalized in the
-    intended form "every vertex has at most one metamour". (5) Proposition 9.6 is proved by a
-    different argument (case analysis at a vertex of maximum degree plus exhaustive checks for
-    n <= 8); Lemmas 9.1-9.5 are proved both from Proposition 9.6 and directly following the paper,
-    where three small gaps in the proof of Lemma 9.1 are filled. (6) Corollary 3.8 is stated for
-    all n >= 0, including the graph without vertices for n = 0. (7) Graphs of Theorem 3.13 are
-    identified up to isomorphism; the vertex numbering of the exceptional graphs differs from the
-    figures.
+    Gᶜ ≠ M, and then M has exactly two components and (c)(i)-(vi) hold.
+    (2) Theorem 3.20(c)(v) holds only for components of G_M in the same component of M
+    (counterexample H_{4,4}^a).
+    (3) Proposition 9.7 uses the corrected hypothesis (c').
+    (4) Theorem 3.9 is formalized in the intended form "every vertex has at most one metamour".
+    (5) Proposition 9.6 is proved by a different argument (case analysis at a vertex of maximum
+    degree plus exhaustive checks for n <= 8); Lemmas 9.1-9.5 are proved both from
+    Proposition 9.6 and directly following the paper, where three small gaps in the proof of
+    Lemma 9.1 are filled.
+    (6) Corollary 3.8 is stated for all n >= 0, including the graph without vertices for n = 0.
+    (7) Graphs of Theorem 3.13 are identified up to isomorphism; the vertex numbering of the
+    exceptional graphs differs from the figures.
+    All divergences are addressed in arXiv:2005.14121v7.
 
 review:
   status: "self-assessed"
@@ -108,7 +106,7 @@ alignment:
   statements:
     - {source: "Theorem 3.1", lean: "MetamourGraphs.theorem_3_1", module: "Challenge", status: "proved"}
     - {source: "Theorem 3.5", lean: "MetamourGraphs.theorem_3_5", module: "Challenge", status: "proved"}
-    - {source: "Theorem 3.9", lean: "MetamourGraphs.theorem_3_9", module: "Challenge", status: "proved (intended reading: at most one metamour)"}
+    - {source: "Theorem 3.9", lean: "MetamourGraphs.theorem_3_9", module: "Challenge", status: "proved"}
     - {source: "Theorem 3.13", lean: "MetamourGraphs.theorem_3_13", module: "Challenge", status: "proved"}
     - {source: "Corollary 3.15", lean: "MetamourGraphs.corollary_3_15", module: "Challenge", status: "proved"}
     - {source: "Proposition 3.19", lean: "MetamourGraphs.proposition_3_19", module: "Challenge", status: "proved"}
