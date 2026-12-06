@@ -6,12 +6,15 @@ project:
   description: >-
     A complete Lean 4 / Mathlib formalization of E. Gaar and D. Krenn, "A characterization of
     graphs with regular distance-2 graphs" (Discrete Applied Mathematics 324 (2023), 181-218;
-    arXiv:2005.14121). Two vertices are metamours if they are at distance 2; a graph is
+    arXiv:2005.14121v6, equivalent to the published version; corrected version
+    arXiv:2005.14121v7). Two vertices are metamours if they are at distance 2; a graph is
     k-metamour-regular if every vertex has exactly k metamours. The formalization proves the
     characterizations of connected k-metamour-regular graphs for k = 0 (complete graphs),
     k = 1 (P4 and K_n minus a perfect matching), graphs with at most one metamour per vertex,
     and k = 2 (joins of complements of cycles, cycles C_n, and 17 exceptional graphs with at most
-    8 vertices), the structural Theorem 3.20 for graphs with maximum metamour-degree k, the
+    8 vertices), the structural Theorem 3.20 for graphs with maximum metamour-degree k in its
+    corrected form (as in arXiv v7; case (c) and its clause (v) are false as published, and
+    formal counterexamples to both are included), the
     generic construction (Proposition 3.19, Corollary 3.21), and the counting results for
     unlabeled graphs (Corollaries 3.3, 3.7, 3.8, 3.11, 3.18 and the tables obtained by the
     Euler transform). All proofs are kernel-checked; exhaustive case analyses use `decide`
@@ -77,21 +80,26 @@ automation:
 
 fidelity:
   divergences: >-
-    (1) Theorem 3.20(c) is false as stated (octahedron K_{2,2,2}); the formalization proves the
-    corrected trichotomy (a) M connected, (b') M disconnected and Gᶜ = M, (c') M disconnected,
-    Gᶜ ≠ M, and then M has exactly two components and (c)(i)-(vi) hold.
-    (2) Theorem 3.20(c)(v) holds only for components of G_M in the same component of M
-    (counterexample H_{4,4}^a).
-    (3) Proposition 9.7 uses the corrected hypothesis (c').
-    (4) Theorem 3.9 is formalized in the intended form "every vertex has at most one metamour".
+    (1) Theorem 3.20(c) is false as published (octahedron K_{2,2,2}); the formalization proves
+    Theorem 3.20 as in arXiv:2005.14121v7: (a) M connected, (b) M disconnected and Gᶜ = M,
+    (c) M disconnected and Gᶜ ≠ M, and then M has exactly two components and (c)(i)-(vi) hold.
+    (2) Theorem 3.20(c)(v) is imprecise as published: it holds only for components of G_M in
+    the same component of M (counterexample H_{4,4}^a); this condition was added in v7.
+    (3) Proposition 9.7 assumes (c) of Theorem 3.20 as in v7; its statement is otherwise
+    unchanged.
+    (4) Theorem 3.9 and Corollary 3.10 are formalized in the intended form "at most one
+    metamour" (resp. "maximum degree at most 1").
     (5) Proposition 9.6 is proved by a different argument (case analysis at a vertex of maximum
     degree plus exhaustive checks for n <= 8); Lemmas 9.1-9.5 are proved both from
-    Proposition 9.6 and directly following the paper, where three small gaps in the proof of
-    Lemma 9.1 are filled.
-    (6) Corollary 3.8 is stated for all n >= 0, including the graph without vertices for n = 0.
-    (7) Graphs of Theorem 3.13 are identified up to isomorphism; the vertex numbering of the
+    Proposition 9.6 and directly following the paper, where minor gaps in the proofs of
+    Lemmas 9.1 and 9.2 are filled.
+    (6) Corollary 3.8 is stated for all n >= 0, including the graph without vertices for n = 0
+    (v7: n >= 1).
+    (7) Corollary 3.21 is formalized without the hypothesis on the maximum metamour-degree
+    (dropped in v7).
+    (8) Graphs of Theorem 3.13 are identified up to isomorphism; the vertex numbering of the
     exceptional graphs differs from the figures.
-    All divergences are addressed in arXiv:2005.14121v7.
+    Items (1)-(4), (6), (7) and the gaps in (5) are addressed in arXiv:2005.14121v7.
 
 review:
   status: "self-assessed"
@@ -110,8 +118,8 @@ alignment:
     - {source: "Theorem 3.13", lean: "MetamourGraphs.theorem_3_13", module: "Challenge", status: "proved"}
     - {source: "Corollary 3.15", lean: "MetamourGraphs.corollary_3_15", module: "Challenge", status: "proved"}
     - {source: "Proposition 3.19", lean: "MetamourGraphs.proposition_3_19", module: "Challenge", status: "proved"}
-    - {source: "Theorem 3.20 (corrected)", lean: "MetamourGraphs.theorem_3_20, theorem_3_20_b, theorem_3_20_c_i ... theorem_3_20_c_vi", module: "Challenge", status: "corrected"}
-    - {source: "Theorem 3.20(c), (c)(v) as stated", lean: "MetamourGraphs.theorem_3_20_c_counterexample, theorem_3_20_c_v_counterexample", module: "Challenge", status: "disproved"}
+    - {source: "Theorem 3.20 (as in arXiv v7)", lean: "MetamourGraphs.theorem_3_20, theorem_3_20_b, theorem_3_20_c_i ... theorem_3_20_c_vi", module: "Challenge", status: "proved"}
+    - {source: "Theorem 3.20(c), (c)(v) as published", lean: "MetamourGraphs.theorem_3_20_c_counterexample, theorem_3_20_c_v_counterexample", module: "Challenge", status: "disproved"}
     - {source: "Corollary 3.21", lean: "MetamourGraphs.corollary_3_21", module: "Challenge", status: "proved"}
     - {source: "Corollaries 3.3, 3.7, 3.11, 3.18", lean: "MetamourGraphs.corollary_3_3, corollary_3_7, corollary_3_11, corollary_3_18, corollary_3_18_table", module: "Challenge", status: "proved"}
 

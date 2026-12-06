@@ -1,4 +1,4 @@
-# A characterization of graphs with regular distance-2 graphs: Lean formalization and errata
+# Lean formalization of “A characterization of graphs with regular distance-2 graphs”
 
 This repository contains a complete formalization in [Lean 4](https://lean-lang.org/) and
 [Mathlib](https://github.com/leanprover-community/mathlib4) of
