@@ -19,6 +19,8 @@ project:
     unlabeled graphs (Corollaries 3.3, 3.7, 3.8, 3.11, 3.18 and the tables obtained by the
     Euler transform). All proofs are kernel-checked; exhaustive case analyses use `decide`
     (no `native_decide`).
+    See the repository README at
+    https://github.com/dkrenn/characterization-distance2-2regular for a detailed overview.
   authors:
     - "Daniel Krenn"
   license: "Apache-2.0"
@@ -42,6 +44,17 @@ sources:
       All results of the paper are formalized;
       see https://github.com/dkrenn/characterization-distance2-2regular for details.
     license: "CC BY 4.0"
+    author_endorsement: "participated"
+  - title: "A characterization of graphs with regular distance-2 graphs (corrected version)"
+    authors:
+      - "Elisabeth Gaar"
+      - "Daniel Krenn"
+    id: "https://arxiv.org/abs/2005.14121"
+    type: "preprint"
+    location: "arXiv:2005.14121, version 7 or later"
+    relationship: "formalizes"
+    note: "Current arXiv version (unversioned link), including the corrections found by this formalization."
+    license: "unknown"
     author_endorsement: "participated"
 
 related_formalizations: []
